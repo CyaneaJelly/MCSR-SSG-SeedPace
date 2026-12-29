@@ -19,27 +19,27 @@ func main() {
 
 	cfg, err := LoadConfig(configPath)
 	if err != nil {
-		log.Fatalf("加载配置失败: %v", err)
+		log.Fatalf(msgConfigLoadFail, err)
 	}
 
 	names := NewSeedNames()
 	// setspawn.json 的英文名映射由 Tracker 在检测到世界后按需加载（换实例会自动重载）。
 	if err := names.LoadZhNames(cfg.zhNamesFileResolved()); err != nil {
-		log.Printf("警告: %v", err)
+		log.Printf(msgWarning, err)
 	}
 
 	outDir := cfg.outputDirResolved()
 	if err := os.MkdirAll(outDir, 0o755); err != nil {
-		log.Fatalf("创建输出目录失败: %v", err)
+		log.Fatalf(msgOutputDirFail, err)
 	}
 
 	t := &Tracker{cfg: cfg, names: names, outDir: outDir}
 
-	log.Println("MCSR SSG SeedPace 已启动")
-	log.Printf("输出目录: %s", outDir)
-	log.Printf("时间模式: %s", cfg.TimeMode)
-	log.Printf("轮询间隔: %dms", cfg.PollIntervalMs)
-	log.Println("按 Ctrl+C 退出。")
+	log.Println(msgStarted)
+	log.Printf(msgOutputDir, outDir)
+	log.Printf(msgTimeMode, cfg.TimeMode)
+	log.Printf(msgPollInterval, cfg.PollIntervalMs)
+	log.Println(msgCtrlC)
 
 	t.Run()
 }

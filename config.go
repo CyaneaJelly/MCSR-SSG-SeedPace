@@ -73,16 +73,16 @@ func LoadConfig(configPath string) (*Config, error) {
 		if os.IsNotExist(err) {
 			return cfg, nil // 没有配置文件时使用默认值
 		}
-		return nil, fmt.Errorf("读取配置文件失败: %w", err)
+		return nil, fmt.Errorf(msgConfigReadFail, err)
 	}
 	if err := json.Unmarshal(data, cfg); err != nil {
-		return nil, fmt.Errorf("解析配置文件失败: %w", err)
+		return nil, fmt.Errorf(msgConfigParseFail, err)
 	}
 	if cfg.PollIntervalMs <= 0 {
 		cfg.PollIntervalMs = 100
 	}
 	if cfg.TimeMode != "igt" && cfg.TimeMode != "rta" {
-		return nil, fmt.Errorf("非法 time_mode: %q（应为 igt 或 rta）", cfg.TimeMode)
+		return nil, fmt.Errorf(msgTimeModeInvalid, cfg.TimeMode)
 	}
 	return cfg, nil
 }

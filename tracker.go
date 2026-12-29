@@ -75,13 +75,13 @@ func (t *Tracker) Run() {
 // update 执行一轮轮询：世界切换 -> 事件 -> 种子。
 func (t *Tracker) update() {
 	if err := t.checkWorldChange(); err != nil {
-		log.Printf("读取 latest_world.json 失败: %v", err)
+		log.Printf(msgReadWorldFail, err)
 	}
 	if err := t.readEvents(); err != nil {
-		log.Printf("读取 events.log 失败: %v", err)
+		log.Printf(msgReadEventsFail, err)
 	}
 	if err := t.checkSeed(); err != nil {
-		log.Printf("读取 atum.json 失败: %v", err)
+		log.Printf(msgReadAtumFail, err)
 	}
 }
 
@@ -110,7 +110,7 @@ func (t *Tracker) checkWorldChange() error {
 	if t.cfg.ClearOnReset {
 		t.clearStages()
 	}
-	log.Printf("[世界] 切换到 %s", filepath.Base(doc.WorldPath))
+	log.Printf(msgWorldSwitch, filepath.Base(doc.WorldPath))
 	return nil
 }
 
@@ -122,9 +122,9 @@ func (t *Tracker) reloadSetSpawn() {
 		return
 	}
 	if err := t.names.LoadSetSpawn(sp); err != nil {
-		log.Printf("加载 setspawn.json 失败: %v", err)
+		log.Printf(msgSetSpawnLoadFail, err)
 	} else {
-		log.Printf("[名称] 加载种子名称映射: %s", sp)
+		log.Printf(msgNamesLoaded, sp)
 	}
 	t.loadedSetSpawnPath = sp
 }
@@ -180,7 +180,7 @@ func (t *Tracker) handleEventLine(line string) {
 			ms = ev.rta
 		}
 		t.writeStage(st.file, ms)
-		log.Printf("[事件] %s = %s", st.file, FormatTime(ms))
+		log.Printf(msgEvent, st.file, FormatTime(ms))
 		return
 	}
 }
@@ -211,7 +211,7 @@ func (t *Tracker) checkSeed() error {
 	t.currentSeed = doc.Seed
 	name := t.names.DisplayName(doc.Seed, t.cfg.ShowRawSeedFallback)
 	t.writeSeed(name)
-	log.Printf("[种子] %s -> %s", doc.Seed, name)
+	log.Printf(msgSeed, doc.Seed, name)
 	return nil
 }
 
@@ -242,7 +242,7 @@ func (t *Tracker) writeSeed(name string) {
 func (t *Tracker) writeFile(file, content string) {
 	path := filepath.Join(t.outDir, file)
 	if err := writeFileAtomic(path, content); err != nil {
-		log.Printf("写入 %s 失败: %v", file, err)
+		log.Printf(msgWriteFail, file, err)
 	}
 }
 

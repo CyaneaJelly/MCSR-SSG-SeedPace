@@ -53,11 +53,11 @@ func (s *SeedNames) LoadSetSpawn(path string) error {
 		if os.IsNotExist(err) {
 			return nil
 		}
-		return fmt.Errorf("读取 setspawn.json 失败: %w", err)
+		return fmt.Errorf(msgReadSetSpawnFail, err)
 	}
 	var doc setspawnDoc
 	if err := json.Unmarshal(data, &doc); err != nil {
-		return fmt.Errorf("解析 setspawn.json 失败: %w", err)
+		return fmt.Errorf(msgParseSetSpawnFail, err)
 	}
 	for _, item := range doc.Seeds {
 		name := item.SeedName
@@ -79,11 +79,11 @@ func (s *SeedNames) LoadZhNames(path string) error {
 		if os.IsNotExist(err) {
 			return nil
 		}
-		return fmt.Errorf("读取中文译名文件失败: %w", err)
+		return fmt.Errorf(msgReadZhFail, err)
 	}
 	var m map[string]string
 	if err := json.Unmarshal(data, &m); err != nil {
-		return fmt.Errorf("解析中文译名文件失败: %w", err)
+		return fmt.Errorf(msgParseZhFail, err)
 	}
 	for k, v := range m {
 		if v != "" {
