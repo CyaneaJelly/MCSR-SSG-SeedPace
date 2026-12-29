@@ -5,6 +5,7 @@ output/
 *.exe
 *.test
 *.out
+dist/
 
 # 用户本地配置（模板见 config.example.json）
 config.json
