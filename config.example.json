@@ -3,7 +3,7 @@
   "atum_config": "",
   "setspawn_config": "",
   "zh_names_file": "seed_names_zh.json",
-  "output_dir": "output",
+  "output_dir": "seedpace",
   "time_mode": "igt",
   "poll_interval_ms": 100,
   "clear_on_reset": true,

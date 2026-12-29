@@ -55,7 +55,7 @@ func DefaultConfig() *Config {
 		AtumConfig:         "",
 		SetSpawnConfig:     "",
 		ZhNamesFile:        "",
-		OutputDir:          "output",
+		OutputDir:          "seedpace",
 		TimeMode:           "igt",
 		PollIntervalMs:     100,
 		ClearOnReset:       true,

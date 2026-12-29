@@ -35,7 +35,7 @@ func main() {
 
 	t := &Tracker{cfg: cfg, names: names, outDir: outDir}
 
-	log.Println("MCSR SSG PaceTracker 已启动")
+	log.Println("MCSR SSG SeedPace 已启动")
 	log.Printf("输出目录: %s", outDir)
 	log.Printf("时间模式: %s", cfg.TimeMode)
 	log.Printf("轮询间隔: %dms", cfg.PollIntervalMs)

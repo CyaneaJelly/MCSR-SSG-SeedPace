@@ -1,5 +1,5 @@
 # 运行时输出（OBS 采集的 txt）
-output/
+seedpace/
 
 # 编译产物
 *.exe
