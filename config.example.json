@@ -1,0 +1,12 @@
+{
+  "speedrunigt_dir": "C:/Users/Administrator/speedrunigt",
+  "atum_config": "",
+  "setspawn_config": "",
+  "zh_names_file": "seed_names_zh.json",
+  "output_dir": "output",
+  "time_mode": "igt",
+  "poll_interval_ms": 100,
+  "clear_on_reset": true,
+  "empty_placeholder": "",
+  "show_raw_seed_fallback": true
+}

@@ -1,0 +1,13 @@
+# 运行时输出（OBS 采集的 txt）
+output/
+
+# 编译产物
+*.exe
+*.test
+*.out
+
+# 用户本地配置（模板见 config.example.json）
+config.json
+
+# Go 构建缓存与临时文件
+*.tmp
