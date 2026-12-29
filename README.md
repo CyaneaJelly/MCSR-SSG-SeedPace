@@ -2,7 +2,7 @@
 
 Live split times for Minecraft 1.16.1 set-seed speedruns, written to plain `.txt` files for OBS.
 
-Reads SpeedRunIGT's local files and writes each stage to its own file. No server, no web.
+Reads SpeedRunIGT's local files and writes each stage to its own file.
 
 ## Files
 
