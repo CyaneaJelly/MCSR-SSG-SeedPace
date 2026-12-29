@@ -13,9 +13,18 @@ type SeedNames struct {
 	zh map[string]string // seed -> 中文译名（来自 seed_names_zh.json）
 }
 
-// NewSeedNames 返回空映射。
+// NewSeedNames 返回映射，并加载内置中文译名（中文版编译时嵌入，英文版为空）。
 func NewSeedNames() *SeedNames {
-	return &SeedNames{en: map[string]string{}, zh: map[string]string{}}
+	s := &SeedNames{en: map[string]string{}, zh: map[string]string{}}
+	var m map[string]string
+	if err := json.Unmarshal([]byte(embeddedZhJSON), &m); err == nil {
+		for k, v := range m {
+			if v != "" {
+				s.zh[k] = v
+			}
+		}
+	}
+	return s
 }
 
 // setspawnSeed 描述 setspawn.json 里 seeds 数组的单个元素。

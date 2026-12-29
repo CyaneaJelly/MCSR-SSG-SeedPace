@@ -21,7 +21,12 @@ Times default to IGT (`M:SS.mmm`). Resetting into a new world clears the five st
 
 ## Usage
 
-Download `seedpace-windows-amd64.zip` from [Releases](../../releases), unzip, run `seedpace.exe`. No Go or any runtime needed — the exe is self-contained. It finds your current instance from `latest_world.json`, so it works across instances with no config.
+Download the exe from [Releases](../../releases) and run it. No Go or any runtime needed — the exe is self-contained. It finds your current instance from `latest_world.json`, so it works across instances with no config.
+
+Two Windows builds:
+
+- `seedpace-windows-amd64.exe` — English seed names
+- `seedpace-windows-amd64-zh.exe` — Chinese seed names (compiled in)
 
 To change defaults, copy `config.example.json` to `config.json`:
 
@@ -40,12 +45,13 @@ One Text (GDI+) source per stage, "Read from file", point it at the matching `.t
 
 ## Seed names
 
-The seed name comes from `setspawn.json`. The `-zh` build bundles `seed_names_zh.json` (seed value -> Chinese name) next to the exe, which takes priority over the English name. The regular build does not include it.
+The English name comes from `setspawn.json`. The `-zh` build has Chinese names from `seed_names_zh.json` compiled into the exe, and they take priority.
 
 ## Build
 
 ```
-go build -o seedpace.exe .
+go build -o seedpace.exe .                  # English
+go build -tags zh -o seedpace-zh.exe .      # Chinese
 ```
 
 Requires Go 1.22+. `build.sh` and `build.bat` cross-compile for the three platforms.

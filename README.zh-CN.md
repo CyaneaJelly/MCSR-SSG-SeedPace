@@ -21,7 +21,12 @@ Minecraft 1.16.1 固定种子（SSG）速通的实时分段时间输出，写入
 
 ## 使用
 
-从 [Releases](../../releases) 下载 `seedpace-windows-amd64.zip`（中文版请下载带 `-zh` 的），解压运行 `seedpace.exe`。**无需安装 Go 或任何运行时**，exe 已包含全部依赖。它会从 `latest_world.json` 自动识别当前实例，换实例无需配置。
+从 [Releases](../../releases) 下载 exe 直接运行。**无需安装 Go 或任何运行时**，exe 已包含全部依赖。它会从 `latest_world.json` 自动识别当前实例，换实例无需配置。
+
+Windows 有两个版本：
+
+- `seedpace-windows-amd64.exe`：英文种子名
+- `seedpace-windows-amd64-zh.exe`：中文种子名（已内置）
 
 需要改默认值时，复制 `config.example.json` 为 `config.json`：
 
@@ -40,12 +45,13 @@ Minecraft 1.16.1 固定种子（SSG）速通的实时分段时间输出，写入
 
 ## 种子名称
 
-种子名来自 `setspawn.json`。中文版（`-zh`）额外附带 `seed_names_zh.json`（种子值 → 中文名），中文名优先于英文名；普通版不含此文件。
+英文名来自 `setspawn.json`。中文版（`-zh`）把 `seed_names_zh.json` 的中文译名直接编译进了 exe，中文名优先显示。
 
 ## 构建
 
 ```
-go build -o seedpace.exe .
+go build -o seedpace.exe .                  # 英文版
+go build -tags zh -o seedpace-zh.exe .      # 中文版
 ```
 
 需要 Go 1.22+。`build.sh` / `build.bat` 可交叉编译三平台。

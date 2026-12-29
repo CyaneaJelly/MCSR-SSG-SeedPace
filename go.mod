@@ -1,3 +1,3 @@
-module github.com/grasswonder128/MCSR-SSG-SeedPace
+module github.com/CyaneaJelly/MCSR-SSG-SeedPace
 
 go 1.22
