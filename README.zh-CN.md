@@ -1,6 +1,6 @@
 # MCSR SSG SeedPace
 
-Minecraft 1.16.1 固定种子（SSG）速通的实时分段时间输出，写入独立 txt 供 OBS 采集。
+Minecraft 固定种子（SSG）速通的实时分段时间输出，写入独立 txt 供 OBS 采集。
 
 读取 SpeedRunIGT 的本地文件，每阶段时间各自写入指定文本。
 
