@@ -25,43 +25,43 @@
   .wrap {
     display: flex;
     flex-direction: column;
-    width: 240px;
+    width: 480px;
     max-width: 100%;
-    padding-bottom: 4px;
+    padding-bottom: 8px;
     background: var(--bg);
   }
   .title {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 6px;
-    font-size: 15px;
+    padding: 16px 12px;
+    font-size: 30px;
     font-weight: 600;
-    gap: 8px;
+    gap: 16px;
   }
   .title .cat { color: #e6e6ec; font-weight: 400; }
   .seed {
     display: flex;
     align-items: center;
-    padding: 4px 6px;
-    font-size: 14px;
+    padding: 8px 12px;
+    font-size: 28px;
     font-weight: 600;
     color: #ffd400;
-    letter-spacing: 0.5px;
-    min-height: 20px;
+    letter-spacing: 1px;
+    min-height: 40px;
   }
   .splits { display: flex; flex-direction: column; }
   .split {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 6px 6px;
-    font-size: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 12px 12px;
+    font-size: 28px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.06);
   }
   .split .time {
     font-family: Consolas, "Courier New", monospace;
-    font-size: 14px;
+    font-size: 28px;
     font-variant-numeric: tabular-nums;
   }
   .split.done .time { color: var(--fg); }
@@ -74,22 +74,22 @@
   .split.current .name { font-weight: 600; }
   .seed .seedval {
     font-family: Consolas, "Courier New", monospace;
-    font-size: 11px;
+    font-size: 22px;
     color: #e6e6ec;
-    margin-right: 8px;
+    margin-right: 16px;
     font-variant-numeric: tabular-nums;
   }
   .icon {
-    width: 20px;
-    height: 20px;
+    width: 40px;
+    height: 40px;
     image-rendering: pixelated;
     vertical-align: middle;
-    margin-right: 6px;
+    margin-right: 12px;
   }
   .state {
-    padding: 0 6px 6px;
+    padding: 0 12px 12px;
     text-align: right;
-    font-size: 11px;
+    font-size: 22px;
     color: #e6e6ec;
   }
 </style>
