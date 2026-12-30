@@ -29,10 +29,10 @@ const (
 	msgTimeModeInvalid   = "非法 time_mode: %q（应为 igt 或 rta）"
 	msgWebStarted        = "网页界面: http://127.0.0.1:%d"
 
-	stageNether     = "进入地狱"
-	stageBastion    = "进入猪灵堡垒"
-	stageStronghold = "进入末地要塞"
-	stageEnd        = "进入末地"
+	stageNether     = "地狱"
+	stageBastion    = "猪灵堡垒"
+	stageStronghold = "末地要塞"
+	stageEnd        = "末地"
 	stageFinish     = "完成"
 
 	msgStateFinished = "已完成"

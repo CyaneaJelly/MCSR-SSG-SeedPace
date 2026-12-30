@@ -29,10 +29,10 @@ const (
 	msgTimeModeInvalid   = "Invalid time_mode: %q (want igt or rta)"
 	msgWebStarted        = "Web UI: http://127.0.0.1:%d"
 
-	stageNether     = "Enter Nether"
-	stageBastion    = "Enter Bastion"
-	stageStronghold = "Enter Stronghold"
-	stageEnd        = "Enter End"
+	stageNether     = "Nether"
+	stageBastion    = "Bastion"
+	stageStronghold = "Stronghold"
+	stageEnd        = "End"
 	stageFinish     = "Finish"
 
 	msgStateFinished = "Finished"
