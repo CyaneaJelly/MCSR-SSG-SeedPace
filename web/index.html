@@ -6,7 +6,7 @@
 <title>SeedPace</title>
 <style>
   :root {
-    --bg: #ff00ff;
+    --bg: rgba(24, 24, 28, 0.7);
     --fg: #ffffff;
     --fg-dim: #b8b8c0;
     --accent: #3d8bfd;
@@ -19,8 +19,6 @@
   body {
     font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
     color: var(--fg);
-    background: var(--bg);
-    border-radius: 8px;
     overflow: hidden;
     user-select: none;
   }
@@ -30,13 +28,14 @@
     width: 264px;
     max-width: 100%;
     padding-bottom: 4px;
+    background: var(--bg);
+    border-radius: 8px;
   }
   .title {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 8px 8px;
-    background: #ff00ff;
     font-size: 15px;
     font-weight: 600;
     gap: 8px;

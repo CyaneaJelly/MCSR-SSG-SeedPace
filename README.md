@@ -9,7 +9,7 @@ Reads SpeedRunIGT's local files. Two output options: per-stage `.txt` files, or 
 - Five split stages: enter nether / bastion / stronghold / end / finish
 - Current seed, shown with its numeric value and name
 - Minecraft item icon for the seed and every stage
-- Built-in web overlay at `http://127.0.0.1:8787`, chroma-key ready (background `#FF00FF`)
+- Built-in web overlay at `http://127.0.0.1:8787` with a translucent dark background
 
 ## Files
 
@@ -52,7 +52,7 @@ To change defaults, copy `config.example.json` to `config.json`:
 
 Two options:
 
-**Browser source (recommended).** Add a Browser source pointing to `http://127.0.0.1:8787`, then add a Chroma Key filter with key color `#FF00FF` to make the background transparent.
+**Browser source (recommended).** Add a Browser source pointing to `http://127.0.0.1:8787`. The overlay has a translucent dark background, so no chroma key is needed.
 
 **Text sources.** One Text (GDI+) source per stage, "Read from file", point it at the matching `.txt`.
 
