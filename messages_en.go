@@ -27,4 +27,13 @@ const (
 	msgConfigReadFail    = "Failed to read config file: %w"
 	msgConfigParseFail   = "Failed to parse config file: %w"
 	msgTimeModeInvalid   = "Invalid time_mode: %q (want igt or rta)"
+	msgWebStarted        = "Web UI: http://127.0.0.1:%d"
+
+	stageNether     = "Enter Nether"
+	stageBastion    = "Enter Bastion"
+	stageStronghold = "Enter Stronghold"
+	stageEnd        = "Enter End"
+	stageFinish     = "Finish"
+
+	msgStateFinished = "Finished"
 )

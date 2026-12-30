@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeedPace</title>
+<style>
+  :root {
+    --bg: #ff00ff;
+    --fg: #ffffff;
+    --fg-dim: #b8b8c0;
+    --accent: #3d8bfd;
+    --accent-grad1: #3d8bfd;
+    --accent-grad2: #1a4f9c;
+    --gold: #d8af1f;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: transparent; }
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    border-radius: 8px;
+    overflow: hidden;
+    user-select: none;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    width: 264px;
+    max-width: 100%;
+    padding-bottom: 4px;
+  }
+  .title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 8px;
+    background: #ff00ff;
+    font-size: 15px;
+    font-weight: 600;
+    gap: 8px;
+  }
+  .title .cat { color: var(--fg-dim); font-weight: 400; }
+  .seed {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffd400;
+    letter-spacing: 0.5px;
+    min-height: 20px;
+  }
+  .splits { display: flex; flex-direction: column; }
+  .split {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .split .time {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .split.done .time { color: var(--fg); }
+  .split:not(.done) .time { color: var(--fg-dim); }
+  .split.current {
+    background: linear-gradient(to bottom, var(--accent-grad1), var(--accent-grad2));
+    color: #fff;
+  }
+  .split.current .time { color: #fff; }
+  .split.current .name { font-weight: 600; }
+  .seed .seedval {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11px;
+    color: var(--fg-dim);
+    margin-right: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .icon {
+    width: 20px;
+    height: 20px;
+    image-rendering: pixelated;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  .state {
+    padding: 0 8px 6px;
+    text-align: right;
+    font-size: 11px;
+    color: var(--fg-dim);
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="title">
+      <span>Minecraft <span class="cat">· SSG</span></span>
+    </div>
+    <div class="seed" id="seed"><img class="icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAVUlEQVR42mNgGAXYwSOB/ySJo4PMDRb/STYcGeg58/zHZzheC9BtACl2KVL5j2w4PgvgBqyB2kJYAw7biNaE7ncMjUheArkqH8k7JLmIZO+QpWFoAgAY9DgM7ldwswAAAABJRU5ErkJggg==" alt=""><span class="seedval" id="seedval"></span><span id="seedname"></span></div>
+    <div class="splits" id="splits"></div>
+    <div class="state" id="state"></div>
+  </div>
+
+<script>
+function fmt(ms) {
+  if (ms == null || ms < 0) return "-";
+  const totalSec = Math.floor(ms / 1000);
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor(totalSec / 60) % 60;
+  const s = totalSec % 60;
+  const mil = ms % 1000;
+  const ss = String(s).padStart(2, "0");
+  const mm = String(mil).padStart(3, "0");
+  if (h > 0) return h + ":" + String(m).padStart(2, "0") + ":" + ss + "." + mm;
+  return m + ":" + ss + "." + mm;
+}
+
+const splitsEl = document.getElementById("splits");
+const seedRow = document.getElementById("seed");
+const seedValEl = document.getElementById("seedval");
+const seedEl = document.getElementById("seedname");
+const stateEl = document.getElementById("state");
+
+const ICONS = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzklEQVQ4T22SQQ4CMQwDg5C4wIEHrLjuIxC/4P9fKUq1TmZND5HaNE5sp3G73kfE5RSZez62obf3/h376zPvGXlWLlQkUJ4drDvBXXNMzWR1PRrmOSOL2Zw1QYoqFF1NEXglbzYgmMUrbxTFYAWkZoUbWY0FFjWZRIBYtu5mVFtIsNylYSspNDs8SUnaAqf++aWE6+cKyZJbKBPdWYW/sUn7Yq6LDRvQVNKftSygefSBX5dmTyaulZTZyN/aXFxI23OUdvoH7jL1c0NkwPgBAzkxXiBf0HkAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqUlEQVQ4y2NgGNSAx9zgPwyTpdFkZgcYq7aUEG8QukaBuEAwBrFBmFlN4T9BzSCFPV8e/dc5u/E/t68TGCMbhNMQmAEwzWyWhnCMbBBWA5Bth2kGKYRhgoaABEAGgCRBinAZAAsXrAbAJPEZALMEqzdghsCcih4GIK+BDMAZiOiuQMYgzaDAxWk7siHS1dlwQ0AGwtIFQc3IhoAwLO5hGonSjM0gkjWSAgDdONCbms6SjgAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuUlEQVQ4y51SQQqEMBCbb67X3oS9ireeF1+w4F8rETLEUO2yh1AnzsSxSWyfre3f/Wegn5heUwuQtdaT4OkA77gI6HCvWYXXZU3usgFf6FeV0xonkAIo5vecL3wb5dmbG3AtkjrggtqXG4D4F6dAKaUBKACvleshnvzG8CgngX+58x0CbrP3hQ74zVOANS9S+8K9V6sooBZ6uMITp828g14+yAUfGCRapAK9QLGOkc+jLMSdv5qDpywcWbpt2r8russAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA1UlEQVQ4T32SIRLCUAxEc/9ajsARsODAITEIJBJZgSmTzrzO61IQf9rkb5Ldza/Hcz/d7rv59P9rPMzH8fk0TNfLsOA6R1xZzAWNOibHMLD9rZzqady5YTYpF/xrApPxfVyxK2vj0nQBdlPjOu4ze9AAJmUT+2LcykRrtRzT/bWlIoFuu04TDwBHXA1AW5pHrv/Th2ULXk86v7Uhmz5LSFp2HyDgrVdbpkWhtScb55YtUJjbSIPtDY2KQr8DNgE7FyXL8iQ2witL/TYc3NdLdJG/9sCyPqRTV/aJ4BsfAAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAh0lEQVQ4y5VTMRKAMAiLWweHfsTJ/7+tHgN3iAnFgZNKDAlSjHGuTsw56XvEguUeXTJU4Fy7jvurIAMiSKl5KagIlPdIDAaK5x0pmFTP7cl8UwuKQA3ZicGKfyxRAjUw9iuhpDpwt1TIw/IP8pnZsoAnVcdqoUqCzpqj29UaMBwiMN5G5TkTPMGCJMLI2HmXAAAAAElFTkSuQmCC"];
+
+let lastRender = "";
+
+async function poll() {
+  try {
+    const res = await fetch("/api/state");
+    const st = await res.json();
+
+    seedValEl.textContent = st.seed || "";
+    seedEl.textContent = st.seed_name || "";
+    seedRow.style.display = (st.seed || st.seed_name) ? "flex" : "none";
+
+    let html = "";
+    let currentIdx = -1;
+    if (st.completed) {
+      currentIdx = st.stages.length;
+    } else {
+      for (let i = 0; i < st.stages.length; i++) {
+        if (st.stages[i].igt < 0) { currentIdx = i; break; }
+      }
+    }
+    st.stages.forEach((s, i) => {
+      let cls = "split";
+      if (s.igt >= 0) cls += " done";
+      if (i === currentIdx) cls += " current";
+      const icon = ICONS[i] ? '<img class="icon" src="' + ICONS[i] + '" alt="">' : "";
+      html += '<div class="' + cls + '"><span class="name">' + icon + escapeHtml(s.name) +
+        '</span><span class="time">' + fmt(s.igt) + '</span></div>';
+    });
+    splitsEl.innerHTML = html;
+
+    stateEl.textContent = st.completed ? st.finished_label : (st.world_name ? st.world_name : "");
+  } catch (e) {
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+setInterval(poll, 200);
+poll();
+</script>
+</body>
+</html>

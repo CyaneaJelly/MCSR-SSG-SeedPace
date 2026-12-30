@@ -34,5 +34,9 @@ func main() {
 	log.Printf(msgPollInterval, cfg.PollIntervalMs)
 	log.Println(msgCtrlC)
 
+	if cfg.WebEnabled {
+		go startWebServer(t, cfg.WebPort)
+	}
+
 	t.Run()
 }

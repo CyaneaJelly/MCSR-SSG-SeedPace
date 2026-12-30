@@ -27,6 +27,9 @@ type Config struct {
 	EmptyPlaceholder string `json:"empty_placeholder"`
 
 	ShowRawSeedFallback bool `json:"show_raw_seed_fallback"`
+
+	WebEnabled bool `json:"web_enabled"`
+	WebPort    int  `json:"web_port"`
 }
 
 func DefaultConfig() *Config {
@@ -42,6 +45,8 @@ func DefaultConfig() *Config {
 		ClearOnReset:        true,
 		EmptyPlaceholder:    "",
 		ShowRawSeedFallback: true,
+		WebEnabled:          true,
+		WebPort:             8787,
 	}
 	return cfg
 }

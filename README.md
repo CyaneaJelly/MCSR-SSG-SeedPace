@@ -1,8 +1,15 @@
 # MCSR SSG SeedPace
 
-Live split times for Minecraft set-seed speedruns, written to plain `.txt` files for OBS.
+Live split times for Minecraft set-seed (SSG) speedruns, for OBS overlays.
 
-Reads SpeedRunIGT's local files and writes each stage to its own file.
+Reads SpeedRunIGT's local files. Two output options: per-stage `.txt` files, or a built-in web overlay.
+
+## Features
+
+- Five split stages: enter nether / bastion / stronghold / end / finish
+- Current seed, shown with its numeric value and name
+- Minecraft item icon for the seed and every stage
+- Built-in web overlay at `http://127.0.0.1:8787`, chroma-key ready (background `#FF00FF`)
 
 ## Files
 
@@ -25,8 +32,8 @@ Download the exe from [Releases](../../releases) and run it. No Go or any runtim
 
 Two Windows builds:
 
-- `seedpace-windows-amd64.exe` — English seed names
-- `seedpace-windows-amd64-zh.exe` — Chinese seed names (compiled in)
+- `seedpace-windows-amd64.exe` — English
+- `seedpace-windows-amd64-zh.exe` — Chinese (seed names and console text)
 
 To change defaults, copy `config.example.json` to `config.json`:
 
@@ -38,14 +45,20 @@ To change defaults, copy `config.example.json` to `config.json`:
 | `output_dir` | `seedpace` | Where the txt files go |
 | `time_mode` | `igt` | `igt` or `rta` |
 | `clear_on_reset` | `true` | Clear stage files on reset |
+| `web_enabled` | `true` | Start the web overlay |
+| `web_port` | `8787` | Web overlay port |
 
-## OBS
+## OBS overlay
 
-One Text (GDI+) source per stage, "Read from file", point it at the matching `.txt`.
+Two options:
+
+**Browser source (recommended).** Add a Browser source pointing to `http://127.0.0.1:8787`, then add a Chroma Key filter with key color `#FF00FF` to make the background transparent.
+
+**Text sources.** One Text (GDI+) source per stage, "Read from file", point it at the matching `.txt`.
 
 ## Seed names
 
-The English name comes from `setspawn.json`. The `-zh` build has Chinese names from `seed_names_zh.json` compiled into the exe, and they take priority.
+The numeric seed value is read from Atum and shown next to the name. The English name comes from `setspawn.json`. The `-zh` build has Chinese names from `seed_names_zh.json` compiled into the exe, and they take priority.
 
 ## Build
 
@@ -59,6 +72,8 @@ Requires Go 1.22+. `build.sh` and `build.bat` cross-compile for the three platfo
 ## License
 
 [MIT](LICENSE)
+
+The in-game item icons are Minecraft textures (© Mojang Studios).
 
 ---
 

@@ -8,23 +8,39 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
 type stageDef struct {
 	event string
 	file  string
+	name  string
 }
 
 var stages = []stageDef{
-	{"rsg.enter_nether", "enter_nether.txt"},
-	{"rsg.enter_bastion", "enter_bastion.txt"},
-	{"rsg.enter_stronghold", "enter_stronghold.txt"},
-	{"rsg.enter_end", "enter_end.txt"},
-	{"rsg.credits", "finish.txt"},
+	{"rsg.enter_nether", "enter_nether.txt", stageNether},
+	{"rsg.enter_bastion", "enter_bastion.txt", stageBastion},
+	{"rsg.enter_stronghold", "enter_stronghold.txt", stageStronghold},
+	{"rsg.enter_end", "enter_end.txt", stageEnd},
+	{"rsg.credits", "finish.txt", stageFinish},
 }
 
 const seedFileName = "seed.txt"
+
+type StageState struct {
+	Name string `json:"name"`
+	Igt  int64  `json:"igt"`
+}
+
+type RunState struct {
+	Seed          string       `json:"seed"`
+	SeedName      string       `json:"seed_name"`
+	WorldName     string       `json:"world_name"`
+	Completed     bool         `json:"completed"`
+	FinishedLabel string       `json:"finished_label"`
+	Stages        []StageState `json:"stages"`
+}
 
 type parsedEvent struct {
 	id  string
@@ -55,6 +71,10 @@ type Tracker struct {
 	currentSeed  string
 
 	loadedSetSpawnPath string
+
+	stateMu    sync.Mutex
+	stageTimes map[string]int64
+	completed  bool
 }
 
 func (t *Tracker) Run() {
@@ -95,7 +115,11 @@ func (t *Tracker) checkWorldChange() error {
 		return nil
 	}
 
+	t.stateMu.Lock()
 	t.currentWorld = doc.WorldPath
+	t.stageTimes = map[string]int64{}
+	t.completed = false
+	t.stateMu.Unlock()
 	t.eventOffset = 0
 	t.reloadSetSpawn()
 	if t.cfg.ClearOnReset {
@@ -166,6 +190,12 @@ func (t *Tracker) handleEventLine(line string) {
 			ms = ev.rta
 		}
 		t.writeStage(st.file, ms)
+		t.stateMu.Lock()
+		t.stageTimes[st.file] = ev.igt
+		if ev.id == "rsg.credits" {
+			t.completed = true
+		}
+		t.stateMu.Unlock()
 		log.Printf(msgEvent, st.file, FormatTime(ms))
 		return
 	}
@@ -193,7 +223,9 @@ func (t *Tracker) checkSeed() error {
 		return nil
 	}
 
+	t.stateMu.Lock()
 	t.currentSeed = doc.Seed
+	t.stateMu.Unlock()
 	name := t.names.DisplayName(doc.Seed, t.cfg.ShowRawSeedFallback)
 	t.writeSeed(name)
 	log.Printf(msgSeed, doc.Seed, name)
@@ -247,4 +279,28 @@ func writeFileAtomic(path, content string) error {
 		return err
 	}
 	return os.Rename(tmpName, path)
+}
+
+func (t *Tracker) snapshotState() RunState {
+	t.stateMu.Lock()
+	defer t.stateMu.Unlock()
+
+	state := RunState{
+		Seed:          t.currentSeed,
+		WorldName:     filepath.Base(t.currentWorld),
+		Completed:     t.completed,
+		FinishedLabel: msgStateFinished,
+		Stages:        make([]StageState, 0, len(stages)),
+	}
+	state.SeedName = t.names.DisplayName(t.currentSeed, t.cfg.ShowRawSeedFallback)
+
+	for _, st := range stages {
+		igt := int64(-1)
+		if v, ok := t.stageTimes[st.file]; ok {
+			igt = v
+		}
+		state.Stages = append(state.Stages, StageState{Name: st.name, Igt: igt})
+	}
+
+	return state
 }

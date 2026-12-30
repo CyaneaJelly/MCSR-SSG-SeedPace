@@ -8,5 +8,7 @@
   "poll_interval_ms": 100,
   "clear_on_reset": true,
   "empty_placeholder": "",
-  "show_raw_seed_fallback": true
+  "show_raw_seed_fallback": true,
+  "web_enabled": true,
+  "web_port": 8787
 }
