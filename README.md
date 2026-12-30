@@ -9,7 +9,7 @@ Reads SpeedRunIGT's local files. Two output options: per-stage `.txt` files, or 
 - Five split stages: enter nether / bastion / stronghold / end / finish
 - Current seed, shown with its numeric value and name
 - Minecraft item icon for the seed and every stage
-- Built-in web overlay at `http://127.0.0.1:8787` with a translucent dark background
+- Built-in web overlay at `http://127.0.0.1:8787` with a translucent dark background（#18181C）
 
 ## Files
 
