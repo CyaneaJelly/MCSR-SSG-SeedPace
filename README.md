@@ -52,7 +52,7 @@ To change defaults, copy `config.example.json` to `config.json`:
 
 Two options:
 
-**Browser source (recommended).** Add a Browser source pointing to `http://127.0.0.1:8787`. The overlay has a translucent dark background, so no chroma key is needed.
+**Browser source (recommended).** Add a Browser source pointing to `http://127.0.0.1:8787`, set its size to **240×220**, and keep it at 100% scale to avoid blur. The overlay has a translucent dark background, so no chroma key is needed.
 
 **Text sources.** One Text (GDI+) source per stage, "Read from file", point it at the matching `.txt`.
 
