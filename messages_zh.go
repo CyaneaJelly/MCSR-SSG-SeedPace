@@ -2,7 +2,6 @@
 
 package main
 
-// 中文版命令行消息。
 const (
 	msgStarted           = "MCSR SSG SeedPace 已启动"
 	msgOutputDir         = "输出目录: %s"

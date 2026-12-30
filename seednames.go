@@ -6,14 +6,11 @@ import (
 	"os"
 )
 
-// SeedNames 保存种子值到名称的映射，支持英文名与中文译名。
-// 中文译名优先于英文名，两者都缺失时回退到原始种子值。
 type SeedNames struct {
-	en map[string]string // seed -> seed_name（来自 setspawn.json）
-	zh map[string]string // seed -> 中文译名（来自 seed_names_zh.json）
+	en map[string]string
+	zh map[string]string
 }
 
-// NewSeedNames 返回映射，并加载内置中文译名（中文版编译时嵌入，英文版为空）。
 func NewSeedNames() *SeedNames {
 	s := &SeedNames{en: map[string]string{}, zh: map[string]string{}}
 	var m map[string]string
@@ -27,22 +24,16 @@ func NewSeedNames() *SeedNames {
 	return s
 }
 
-// setspawnSeed 描述 setspawn.json 里 seeds 数组的单个元素。
-// 社区配置中该字段出现过 seed_name 与 seedName 两种拼写，因此单独声明字段解析。
 type setspawnSeed struct {
-	Seed     string `json:"seed"`
-	SeedName string `json:"seed_name"`
-	SeedNameCamel string `json:"seedName"` // 个别条目误用驼峰，如 boat
+	Seed          string `json:"seed"`
+	SeedName      string `json:"seed_name"`
+	SeedNameCamel string `json:"seedName"`
 }
 
-// setspawnDoc 描述 setspawn.json 顶层结构。
 type setspawnDoc struct {
 	Seeds []setspawnSeed `json:"seeds"`
 }
 
-// LoadSetSpawn 读取 setspawn.json，填充英文名映射。
-// 每次调用都会先清空旧映射，因此可安全地用于换实例后的重载。
-// path 为空或文件不存在时清空英文名映射并返回 nil（不中断运行）。
 func (s *SeedNames) LoadSetSpawn(path string) error {
 	s.en = map[string]string{}
 	if path == "" {
@@ -71,8 +62,6 @@ func (s *SeedNames) LoadSetSpawn(path string) error {
 	return nil
 }
 
-// LoadZhNames 读取中文译名映射文件（seed -> 中文名）。
-// 文件不存在时返回 nil。
 func (s *SeedNames) LoadZhNames(path string) error {
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -93,8 +82,6 @@ func (s *SeedNames) LoadZhNames(path string) error {
 	return nil
 }
 
-// DisplayName 返回某个种子值的显示名称。
-// 优先级：中文译名 > 英文名 > 原始种子值（受 showRaw 控制）。
 func (s *SeedNames) DisplayName(seed string, showRaw bool) string {
 	if z, ok := s.zh[seed]; ok && z != "" {
 		return z

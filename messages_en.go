@@ -2,7 +2,6 @@
 
 package main
 
-// English command-line messages.
 const (
 	msgStarted           = "MCSR SSG SeedPace started"
 	msgOutputDir         = "Output dir: %s"

@@ -4,18 +4,16 @@ import "testing"
 
 func TestParseEventLine(t *testing.T) {
 	cases := []struct {
-		line   string
-		wantID string
+		line    string
+		wantID  string
 		wantRTA int64
 		wantIGT int64
-		ok     bool
+		ok      bool
 	}{
-		// 真实样本：事件名 RTA IGT（毫秒）
 		{"rsg.enter_nether 76665 21477", "rsg.enter_nether", 76665, 21477, true},
 		{"rsg.enter_bastion 81670 26470", "rsg.enter_bastion", 81670, 26470, true},
 		{"common.view_seed 0 0", "common.view_seed", 0, 0, true},
-		{"rsg.credits 123456 100000 1", "rsg.credits", 123456, 100000, true}, // 带可选版本号
-		// 非法行
+		{"rsg.credits 123456 100000 1", "rsg.credits", 123456, 100000, true},
 		{"", "", 0, 0, false},
 		{"只有事件名", "", 0, 0, false},
 		{"rsg.x abc 123", "", 0, 0, false},
@@ -38,7 +36,6 @@ func TestParseEventLine(t *testing.T) {
 	}
 }
 
-// TestStagesCoverage 确保五个阶段事件 ID 与预期一致，避免误改导致漏采。
 func TestStagesCoverage(t *testing.T) {
 	want := []string{
 		"rsg.enter_nether",
